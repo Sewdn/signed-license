@@ -1,0 +1,25 @@
+{
+  "name": "@basic-auth/svc-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "effect": "4.0.0-beta.40"
+  },
+  "devDependencies": {
+    "@workspace/typescript-config": "workspace:*",
+    "bun-types": "^1.3.12",
+    "oxfmt": "^0.36.0",
+    "oxlint": "^1.51.0",
+    "typescript": "^5.9.3"
+  }
+}
