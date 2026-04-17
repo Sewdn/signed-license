@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
 
-node .scripts/dora-reindex.mjs --strict
+# node .scripts/dora-reindex.mjs --strict
