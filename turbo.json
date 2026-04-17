@@ -8,6 +8,7 @@
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
     "test": {},
+    "typecheck": {},
     "lint": {},
     "format": {},
     "format:check": {},

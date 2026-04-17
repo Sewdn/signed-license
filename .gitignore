@@ -5,6 +5,9 @@ node_modules
 out
 dist
 *.tgz
+
+# npm publish staging (generated; use scripts/build-npm-publish.mjs)
+.npm-publish/
 .next
 .turbo
 

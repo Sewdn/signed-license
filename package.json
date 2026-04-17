@@ -1,33 +1,29 @@
 {
-  "name": "@basic-auth/root",
+  "name": "@signed-license/root",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
   "workspaces": [
     "packages/*",
     "apps/*"
   ],
+  "type": "module",
   "scripts": {
     "build": "turbo build",
+    "build:publishable": "turbo run build --filter=@signed-license/sdk --filter=@signed-license/cli",
+    "build:npm": "bun run scripts/build-npm-publish.mjs",
+    "release:check": "bun run build:publishable && bun run test && turbo run typecheck --filter=@signed-license/sdk && bun run scripts/build-npm-publish.mjs --skip-build",
+    "publish:npm:sdk": "npm publish .npm-publish/signed-license --access public",
+    "publish:npm:cli": "npm publish .npm-publish/signed-license-cli --access public",
     "dev": "turbo dev",
     "lint": "turbo lint",
     "test": "turbo test",
+    "typecheck": "turbo run typecheck --filter=@signed-license/sdk",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "storybook": "turbo storybook",
     "build-storybook": "turbo build-storybook",
     "dora:index": "dora index",
     "prepare": "effect-language-service patch"
-  },
-  "packageManager": "bun@1.2.2",
-  "engines": {
-    "node": ">=20"
-  },
-  "overrides": {
-    "oxlint": "^1.51.0",
-    "oxfmt": "^0.36.0",
-    "turbo": "^2.8.12",
-    "typescript": "^5.9.3"
   },
   "devDependencies": {
     "@effect/language-service": "^0.83.1",
@@ -38,5 +34,15 @@
     "oxlint": "^1.51.0",
     "turbo": "^2.8.12",
     "typescript": "^5.9.3"
-  }
+  },
+  "overrides": {
+    "oxfmt": "^0.36.0",
+    "oxlint": "^1.51.0",
+    "turbo": "^2.8.12",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "bun@1.2.2"
 }
