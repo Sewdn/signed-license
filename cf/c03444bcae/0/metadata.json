@@ -1,0 +1,27 @@
+{
+  "cli_version": "0.5.1",
+  "checkpoint_id": "cfc03444bcae",
+  "session_id": "a2e8c1ea-45cb-4dcd-bdc8-10d587ff55c0",
+  "strategy": "manual-commit",
+  "created_at": "2026-04-17T11:58:51.341672Z",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "README.md"
+  ],
+  "agent": "Cursor",
+  "model": "composer-2",
+  "turn_id": "f75e284b88af",
+  "session_metrics": {
+    "turn_count": 1
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-04-17T11:58:51.315482Z",
+    "agent_lines": 0,
+    "human_added": 0,
+    "human_modified": 59,
+    "human_removed": 665,
+    "total_committed": 24,
+    "agent_percentage": 0
+  }
+}
