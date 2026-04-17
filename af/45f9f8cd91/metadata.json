@@ -1,0 +1,21 @@
+{
+  "cli_version": "0.5.1",
+  "checkpoint_id": "af45f9f8cd91",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".cursor/skills/backend-workspace/SKILL.md",
+    ".cursor/skills/scaffolding/SKILL.md",
+    "skills/backend-workspace/SKILL.md",
+    "skills/scaffolding/SKILL.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/af/45f9f8cd91/0/metadata.json",
+      "transcript": "/af/45f9f8cd91/0/full.jsonl",
+      "content_hash": "/af/45f9f8cd91/0/content_hash.txt",
+      "prompt": "/af/45f9f8cd91/0/prompt.txt"
+    }
+  ]
+}
