@@ -1,0 +1,51 @@
+{
+  "name": "@signed-license/cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CLI to generate Ed25519 keys, mint signed tokens, and verify tokens (companion to @signed-license/sdk).",
+  "keywords": [
+    "cli",
+    "ed25519",
+    "effect",
+    "offline",
+    "signed-license",
+    "signed-token",
+    "token"
+  ],
+  "license": "MIT",
+  "bin": {
+    "signed-license": "./bin/run.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "bun run --watch src/index.ts",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "start": "bun run src/index.ts"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.0.1",
+    "@effect/platform-bun": "^4.0.0-beta.40",
+    "@signed-license/sdk": "workspace:*",
+    "chalk": "^5.6.2",
+    "cli-table3": "^0.6.5",
+    "effect": "^4.0.0-beta.40"
+  },
+  "devDependencies": {
+    "@workspace/typescript-config": "workspace:*",
+    "bun-types": "^1.3.12",
+    "oxfmt": "^0.36.0",
+    "oxlint": "^1.51.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
+  }
+}
