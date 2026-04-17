@@ -1,6 +1,6 @@
 {
   "dirName": "svc-config",
-  "packageName": "@basic-auth/svc-config",
+  "packageName": "@signed-license/svc-config",
   "packageType": "svc-config",
   "relativeDir": "svc-config",
   "targetName": "svc-config",

@@ -1,5 +1,5 @@
 {
-  "name": "@basic-auth/svc-config",
+  "name": "@signed-license/svc-config",
   "version": "0.1.0",
   "private": true,
   "type": "module",

@@ -1,10 +1,5 @@
 import { Config, ConfigProvider, Effect, Layer, Option, ServiceMap } from "effect";
-import {
-  parseBoolean,
-  parseNodeEnv,
-  parseNumber,
-  type NodeEnv,
-} from "./parsing.js";
+import { parseBoolean, parseNodeEnv, parseNumber, type NodeEnv } from "./parsing.js";
 
 export type RuntimeConfigShape = {
   corsOrigin?: string;
@@ -32,19 +27,14 @@ const optionalStringConfig = (key: string) =>
 
 export const runtimeConfigConfig = Config.all({
   corsOrigin: optionalStringConfig("CORS_ORIGIN"),
-  ipv6Only: optionalStringConfig("IPV6_ONLY").pipe(
-    Config.map((value) => parseBoolean(value)),
-  ),
-  nodeEnv: optionalStringConfig("NODE_ENV").pipe(
-    Config.map((value) => parseNodeEnv(value)),
-  ),
+  ipv6Only: optionalStringConfig("IPV6_ONLY").pipe(Config.map((value) => parseBoolean(value))),
+  nodeEnv: optionalStringConfig("NODE_ENV").pipe(Config.map((value) => parseNodeEnv(value))),
   port: Config.number("PORT").pipe(Config.withDefault(3000)),
 });
 
-export class RuntimeConfig extends ServiceMap.Service<
-  RuntimeConfig,
-  RuntimeConfigShape
->()("@basic-auth/svc-config/RuntimeConfig") {}
+export class RuntimeConfig extends ServiceMap.Service<RuntimeConfig, RuntimeConfigShape>()(
+  "@signed-license/svc-config/RuntimeConfig",
+) {}
 
 export const RuntimeConfigLayer = Layer.effect(
   RuntimeConfig,
@@ -53,9 +43,7 @@ export const RuntimeConfigLayer = Layer.effect(
   ),
 );
 
-export const createRuntimeConfig = (
-  config: RuntimeEnvInput,
-): RuntimeConfigShape => ({
+export const createRuntimeConfig = (config: RuntimeEnvInput): RuntimeConfigShape => ({
   corsOrigin: config.CORS_ORIGIN,
   ipv6Only: parseBoolean(config.IPV6_ONLY),
   nodeEnv: parseNodeEnv(config.NODE_ENV),
